@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Student Manager</title>
+    <link rel="stylesheet" href="clsaa.css">
+    <script src="library.js" defer></script>
+</head>
+<body>
+    <!-- Visitors can sign in or register for a student account here. -->
+    <main id="auth-screen" class="auth-screen">
+        <section class="auth-side login-side" aria-labelledby="login-heading">
+            <div class="auth-card login-card">
+                <h1 id="login-heading">Login to your Account</h1>
+                <form id="login-form">
+                    <label for="login-email">Email Address</label>
+                    <input id="login-email" name="email" type="email" placeholder="email@example.org"
+                        autocomplete="email" required>
+
+                    <label for="login-password">Password</label>
+                    <input id="login-password" name="password" type="password" placeholder="Your password"
+                        autocomplete="current-password" required>
+
+                    <button class="auth-button" type="submit">Login</button>
+                </form>
+                <p class="auth-links">Don't have an account? <a href="#register-heading">Register</a></p>
+                <p id="login-message" class="auth-message" role="status" aria-live="polite"></p>
+                <p class="demo-note">Accounts and student records are saved in this browser on this device.</p>
+            </div>
+        </section>
+
+        <section class="auth-side register-side" aria-labelledby="register-heading">
+            <div class="auth-card register-card">
+                <h2 id="register-heading">Create Your Account</h2>
+                <p class="auth-links auth-links-top">Already have an account? <a href="#login-email">Sign in</a></p>
+                <form id="register-form">
+                    <div class="student-fields-grid">
+                        <div>
+                            <label for="account-name">Full Name</label>
+                            <input id="account-name" name="name" type="text" maxlength="80"
+                                placeholder="Your full name" autocomplete="name" required>
+                        </div>
+                        <div>
+                            <label for="register-admission">Admission Number</label>
+                            <input id="register-admission" name="admissionNumber" type="text" maxlength="30"
+                                placeholder="e.g. 2026/014" required>
+                        </div>
+                        <div>
+                            <label for="register-school">School Name</label>
+                            <input id="register-school" name="school" type="text" maxlength="100"
+                                placeholder="Your school" required>
+                        </div>
+                        <div>
+                            <label for="register-email">Email Address</label>
+                            <input id="register-email" name="email" type="email" maxlength="120"
+                                placeholder="email@example.org" autocomplete="email" required>
+                        </div>
+                        <div>
+                            <label for="register-dob">Date of Birth</label>
+                            <input id="register-dob" name="dateOfBirth" type="date" required>
+                        </div>
+                        <div>
+                            <label for="register-gender">Gender</label>
+                            <select id="register-gender" name="gender" required>
+                                <option value="">Choose gender</option>
+                                <option>Female</option>
+                                <option>Male</option>
+                                <option>Other</option>
+                                <option>Prefer not to say</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="register-form-level">Form</label>
+                            <select id="register-form-level" name="gradeLevel" required>
+                                <option value="">Choose form</option>
+                                <option>Form 1</option>
+                                <option>Form 2</option>
+                                <option>Form 3</option>
+                                <option>Form 4</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="register-stream">Stream (optional)</label>
+                            <input id="register-stream" name="stream" type="text" maxlength="30"
+                                placeholder="e.g. East">
+                        </div>
+                        <div>
+                            <label for="register-phone">Student Phone (optional)</label>
+                            <input id="register-phone" name="phone" type="tel" maxlength="30"
+                                placeholder="e.g. 0712 345 678" autocomplete="tel">
+                        </div>
+                        <div>
+                            <label for="register-guardian">Parent or Guardian</label>
+                            <input id="register-guardian" name="guardianName" type="text" maxlength="80"
+                                placeholder="Parent or guardian name" required>
+                        </div>
+                        <div>
+                            <label for="register-guardian-phone">Guardian Phone</label>
+                            <input id="register-guardian-phone" name="guardianPhone" type="tel" maxlength="30"
+                                placeholder="e.g. 0712 345 678" required>
+                        </div>
+                        <div>
+                            <label for="register-address">Home Address (optional)</label>
+                            <input id="register-address" name="address" type="text" maxlength="160"
+                                placeholder="Town or area">
+                        </div>
+                        <div class="full-row">
+                            <label for="register-password">Password</label>
+                            <input id="register-password" name="password" type="password" minlength="8" maxlength="128"
+                                placeholder="At least 8 characters" autocomplete="new-password" required>
+                        </div>
+                    </div>
+
+                    <fieldset class="subject-picker">
+                        <legend>Subjects (Kenya 8-4-4)</legend>
+                        <p>English, Kiswahili, and Mathematics are compulsory. Choose the subjects you take.</p>
+                        <div id="curriculum-subjects" class="subject-options"></div>
+                    </fieldset>
+
+                    <label class="terms-row" for="terms">
+                        <input id="terms" name="terms" type="checkbox" required>
+                        <span>I agree to the terms and conditions.</span>
+                    </label>
+
+                    <button class="auth-button" type="submit">Register</button>
+                </form>
+                <p id="register-message" class="auth-message" role="status" aria-live="polite"></p>
+                <p id="existing-account-prompt" class="existing-account-prompt" hidden>
+                    <a href="#login-email">Go to sign in</a>
+                </p>
+                <p class="auth-links">Already have an account? <a href="#login-heading">Sign in</a></p>
+            </div>
+        </section>
+    </main>
+
+    <!-- The dashboard is shown after a student signs in. -->
+    <div id="student-app" class="dashboard-app" hidden>
+        <aside class="sidebar">
+            <div class="brand">
+                <strong>Student Records</strong>
+                <span>Management System</span>
+            </div>
+            <nav class="main-nav" aria-label="Main menu">
+                <button class="nav-link" type="button" data-view="profile"><span aria-hidden="true">♙</span>My Profile</button>
+                <button class="nav-link" type="button" data-view="dashboard"><span aria-hidden="true">▦</span>Dashboard</button>
+                <button class="nav-link" type="button" data-view="students"><span aria-hidden="true">♙</span>Students</button>
+                <button class="nav-link" type="button" data-view="classes"><span aria-hidden="true">◇</span>Classes</button>
+                <button class="nav-link" type="button" data-view="subjects"><span aria-hidden="true">▣</span>Subjects</button>
+                <button class="nav-link" type="button" data-view="sessions"><span aria-hidden="true">▤</span>Sessions</button>
+                <button class="nav-link" type="button" data-view="grading"><span aria-hidden="true">▧</span>Grading</button>
+                <button class="nav-link" type="button" data-view="settings"><span aria-hidden="true">⚙</span>Settings</button>
+            </nav>
+            <p class="sidebar-footer">© 2025 School Management</p>
+        </aside>
+
+        <main class="workspace">
+            <header class="workspace-header">
+                <span id="account-name-label"></span>
+                <span id="school-label">School Management</span>
+                <span id="app-status" role="status" aria-live="polite"></span>
+                <button id="logout-button" class="button button-quiet" type="button">Log out</button>
+            </header>
+
+            <!-- Each student can view and update only their own profile. -->
+            <section id="view-profile" class="app-view" hidden>
+                <h1>My Student Profile</h1>
+                <p class="subheading">Your information is kept in your own account.</p>
+                <article class="panel profile-card">
+                    <div class="profile-avatar" aria-hidden="true"><span id="profile-initials"></span></div>
+                    <div>
+                        <h2 id="profile-name"></h2>
+                        <p id="profile-student-id" class="form-help"></p>
+                    </div>
+                </article>
+                <section class="panel profile-details" aria-label="Your details">
+                    <div class="profile-detail"><span>Email address</span><strong id="profile-email"></strong></div>
+                    <div class="profile-detail"><span>Admission number</span><strong id="profile-admission"></strong></div>
+                    <div class="profile-detail"><span>School</span><strong id="profile-school"></strong></div>
+                    <div class="profile-detail"><span>Date of birth</span><strong id="profile-dob"></strong></div>
+                    <div class="profile-detail"><span>Gender</span><strong id="profile-gender"></strong></div>
+                    <div class="profile-detail"><span>Form and stream</span><strong id="profile-course"></strong></div>
+                    <div class="profile-detail"><span>Student phone</span><strong id="profile-phone"></strong></div>
+                    <div class="profile-detail"><span>Parent or guardian</span><strong id="profile-guardian"></strong></div>
+                    <div class="profile-detail"><span>Guardian phone</span><strong id="profile-guardian-phone"></strong></div>
+                    <div class="profile-detail"><span>Home address</span><strong id="profile-address"></strong></div>
+                    <div class="profile-detail full-row"><span>Subjects selected</span><strong id="profile-subject-list"></strong></div>
+                </section>
+                <form id="profile-form" class="panel entity-form profile-form">
+                    <h2>Update your details</h2>
+                    <div class="student-fields-grid">
+                        <div><label for="profile-name-input">Full name</label><input id="profile-name-input" name="name" maxlength="80" required></div>
+                        <div><label for="profile-admission-input">Admission number</label><input id="profile-admission-input" name="admissionNumber" maxlength="30" required></div>
+                        <div><label for="profile-school-input">School name</label><input id="profile-school-input" name="school" maxlength="100" required></div>
+                        <div><label for="profile-email-input">Email address</label><input id="profile-email-input" name="email" type="email" maxlength="120" required></div>
+                        <div><label for="profile-dob-input">Date of birth</label><input id="profile-dob-input" name="dateOfBirth" type="date" required></div>
+                        <div>
+                            <label for="profile-gender-input">Gender</label>
+                            <select id="profile-gender-input" name="gender" required>
+                                <option>Female</option>
+                                <option>Male</option>
+                                <option>Other</option>
+                                <option>Prefer not to say</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="profile-form-input">Form</label>
+                            <select id="profile-form-input" name="gradeLevel" required>
+                                <option>Form 1</option>
+                                <option>Form 2</option>
+                                <option>Form 3</option>
+                                <option>Form 4</option>
+                            </select>
+                        </div>
+                        <div><label for="profile-stream-input">Stream (optional)</label><input id="profile-stream-input" name="stream" maxlength="30"></div>
+                        <div><label for="profile-phone-input">Student phone</label><input id="profile-phone-input" name="phone" type="tel" maxlength="30"></div>
+                        <div><label for="profile-guardian-input">Parent or guardian</label><input id="profile-guardian-input" name="guardianName" maxlength="80" required></div>
+                        <div><label for="profile-guardian-phone-input">Guardian phone</label><input id="profile-guardian-phone-input" name="guardianPhone" type="tel" maxlength="30" required></div>
+                        <div><label for="profile-address-input">Home address</label><input id="profile-address-input" name="address" maxlength="160"></div>
+                    </div>
+                    <fieldset class="subject-picker">
+                        <legend>Subjects</legend>
+                        <div id="profile-subjects" class="subject-options"></div>
+                    </fieldset>
+                    <button class="button button-primary" type="submit">Save my details</button>
+                    <p id="profile-message" class="message" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+
+            <section id="view-dashboard" class="app-view">
+                <h1>Dashboard</h1>
+                <p class="subheading">Overview of your school management system</p>
+
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <div><p>Total Students</p><strong id="total-students">0</strong></div>
+                        <span class="stat-icon blue" aria-hidden="true">♙</span>
+                    </article>
+                    <article class="stat-card">
+                        <div><p>Total Classes</p><strong id="total-classes">0</strong></div>
+                        <span class="stat-icon green" aria-hidden="true">◇</span>
+                    </article>
+                    <article class="stat-card">
+                        <div><p>Total Subjects</p><strong id="total-subjects">0</strong></div>
+                        <span class="stat-icon purple" aria-hidden="true">▣</span>
+                    </article>
+                    <article class="stat-card">
+                        <div><p>Total Sessions</p><strong id="total-sessions">0</strong></div>
+                        <span class="stat-icon orange" aria-hidden="true">▤</span>
+                    </article>
+                </div>
+
+                <section class="panel quick-panel" aria-labelledby="quick-heading">
+                    <h2 id="quick-heading">Quick Actions</h2>
+                    <div class="quick-actions">
+                        <button class="quick-action" type="button" data-go="students">
+                            <span aria-hidden="true">♙</span><strong>Add New Student</strong>
+                            <small>Register a new student</small>
+                        </button>
+                        <button class="quick-action" type="button" data-go="classes">
+                            <span aria-hidden="true">◇</span><strong>Create Class</strong>
+                            <small>Set up a new class</small>
+                        </button>
+                        <button class="quick-action" type="button" data-go="subjects">
+                            <span aria-hidden="true">▣</span><strong>Add Subject</strong>
+                            <small>Create a new subject</small>
+                        </button>
+                    </div>
+                </section>
+            </section>
+
+            <section id="view-students" class="app-view" hidden>
+                <h1>Students</h1>
+                <p class="subheading">Add, search, update, and remove student records.</p>
+                <div class="layout">
+                    <form id="student-form" class="panel form-panel">
+                        <h2 id="form-heading">Add a student</h2>
+                        <p class="form-help">Fill in the details below. Fields marked * are required.</p>
+                        <label for="student-name">Full name *</label>
+                        <input id="student-name" name="name" type="text" maxlength="80"
+                            placeholder="e.g. Alex Morgan" autocomplete="name" required>
+                        <label for="student-email">Email *</label>
+                        <input id="student-email" name="email" type="email" maxlength="120"
+                            placeholder="alex@example.com" autocomplete="email" required>
+                        <label for="student-course">Course or class *</label>
+                        <input id="student-course" name="course" type="text" maxlength="60"
+                            placeholder="e.g. Year 10 science" required>
+                        <label for="student-phone">Phone (optional)</label>
+                        <input id="student-phone" name="phone" type="tel" maxlength="30"
+                            placeholder="e.g. 555 0100" autocomplete="tel">
+                        <div class="form-actions">
+                            <button class="button button-primary" id="save-button" type="submit">Add student</button>
+                            <button class="button button-quiet" id="cancel-button" type="button" hidden>Cancel</button>
+                        </div>
+                        <p id="form-message" class="message" role="status" aria-live="polite"></p>
+                    </form>
+
+                    <section class="panel list-panel" aria-labelledby="list-heading">
+                        <div class="list-header">
+                            <div>
+                                <h2 id="list-heading">Your students</h2>
+                                <p class="form-help">Search by name, email, or class.</p>
+                            </div>
+                            <label class="search-wrap" for="student-search">
+                                <span class="visually-hidden">Search students</span>
+                                <input id="student-search" type="search" placeholder="Search students...">
+                            </label>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Student</th>
+                                        <th scope="col">Course / class</th>
+                                        <th scope="col">Phone</th>
+                                        <th scope="col"><span class="visually-hidden">Actions</span></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="student-list"></tbody>
+                            </table>
+                            <p id="empty-state" class="empty-state">No students yet. Add your first student using the form.</p>
+                        </div>
+                    </section>
+                </div>
+            </section>
+
+            <section id="view-classes" class="app-view" hidden>
+                <h1>Classes</h1>
+                <p class="subheading">Create and manage your school classes.</p>
+                <form class="panel entity-form" data-kind="classes">
+                    <label for="class-name">Class name</label>
+                    <div class="inline-form">
+                        <input id="class-name" name="name" maxlength="60" placeholder="e.g. Year 10" required>
+                        <button class="button button-primary" type="submit">Create class</button>
+                    </div>
+                </form>
+                <ul id="classes-list" class="record-list"></ul>
+            </section>
+
+            <section id="view-subjects" class="app-view" hidden>
+                <h1>Subjects</h1>
+                <p class="subheading">Kenya 8-4-4 subject options. Add or remove choices to match your school.</p>
+                <ul id="subjects-list" class="record-list curriculum-list"></ul>
+                <form class="panel entity-form" data-kind="subjects">
+                    <label for="subject-name">Subject name</label>
+                    <div class="inline-form">
+                        <input id="subject-name" name="name" maxlength="60" placeholder="e.g. Mathematics" required>
+                        <button class="button button-primary" type="submit">Add subject</button>
+                    </div>
+                </form>
+            </section>
+
+            <section id="view-sessions" class="app-view" hidden>
+                <h1>Sessions</h1>
+                <p class="subheading">Keep track of school terms or academic sessions.</p>
+                <form class="panel entity-form" data-kind="sessions">
+                    <label for="session-name">Session name</label>
+                    <div class="inline-form">
+                        <input id="session-name" name="name" maxlength="60" placeholder="e.g. Term 1, 2026" required>
+                        <button class="button button-primary" type="submit">Add session</button>
+                    </div>
+                </form>
+                <ul id="sessions-list" class="record-list"></ul>
+            </section>
+
+            <section id="view-grading" class="app-view" hidden>
+                <h1>Grading</h1>
+                <p class="subheading">Record a grade for a student and subject.</p>
+                <form id="grading-form" class="panel entity-form">
+                    <label for="grade-student">Student</label>
+                    <select id="grade-student" name="student" required></select>
+                    <label for="grade-subject">Subject</label>
+                    <select id="grade-subject" name="subject" required></select>
+                    <label for="grade-value">Grade</label>
+                    <div class="inline-form">
+                        <input id="grade-value" name="grade" maxlength="20" placeholder="e.g. A or 95%" required>
+                        <button class="button button-primary" type="submit">Save grade</button>
+                    </div>
+                </form>
+                <ul id="grades-list" class="record-list"></ul>
+            </section>
+
+            <section id="view-settings" class="app-view" hidden>
+                <h1>Settings</h1>
+                <p class="subheading">Set the school name shown in your dashboard.</p>
+                <form id="settings-form" class="panel entity-form">
+                    <label for="school-name">School name</label>
+                    <div class="inline-form">
+                        <input id="school-name" name="school" maxlength="80" placeholder="School Management" required>
+                        <button class="button button-primary" type="submit">Save settings</button>
+                    </div>
+                    <p id="settings-message" class="message" role="status"></p>
+                </form>
+            </section>
+
+            <footer class="app-footer">Your account and records are saved in this browser on this device.</footer>
+        </main>
+    </div>
+</body>
+</html>
